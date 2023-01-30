@@ -19,7 +19,7 @@ Not Applicable
 * Must Haves
   * Save webpage individually or recusively
   * Save resources used by pages 
-  * Ability to spin up server to access/navigate archived site/pages
+  * Ability to spin up server to access/navigate archived site/pages (Server likely to be hosted using gunicorn/apache. The scripting for the routing to work will likely be handled by Flask).
 * Should haves
   * Ability to organize versions of the archived site/pages
   * When recusively archiving, ability to input a specific url prefix, for example,
@@ -28,10 +28,11 @@ only archive pages starting with '/events'
   * Automatic archiving
 
 ### Similar System Information
-This system will be hosted on a server that will perform operations within the server that it is running on.
+This system will be hosted on a server as a web app that will create and host archives on its own server.
 
 ### User Characteristics
-A user is expected to know how to interpret get request response error codes, as well as interpreter error messages
+A user is expected to know how to interpret get request response error codes, as well as interpreter error messages.
+A user is expected to be able to provide an email address that the system can use to send confirmation emails of successful archive creation.
 
 
 # Functional Requirements
@@ -40,7 +41,8 @@ A user is expected to know how to interpret get request response error codes, as
 The system should be able to save webpages and necessary resources (ex: jpg’s, pdf’s)
 to the server. When saving pages recursively, clicking on the links on these saved pages
 should properly navigate to the correct saved page. All resources downloaded and used
-by the page should be properly assessed by the page when the archive is spun up.
+by the page should be properly assessed by the page when the archive is spun up. The tool
+should send a confirmation email to the user to notify them of successful archive creation.
 
 **Inputs**
 The input for archiving will be an html form with inputs for the starting url to use, a truth

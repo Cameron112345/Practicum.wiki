@@ -19,7 +19,7 @@ Not Applicable
 * Must Haves
   * Save webpage individually or recusively
   * Save resources used by pages 
-  * Ability to spin up server to access/navigate archived site/pages (Server likely to be hosted using gunicorn/apache. The scripting for the routing to work will likely be handled by Flask).
+  * Ability to view archived sites that are hosted using an apache docker container. The scripting for the routing to work will be handled through an apache virtual hosting configuration.
 * Should haves
   * Ability to organize versions of the archived site/pages
   * When recusively archiving, ability to input a specific url prefix, for example,
@@ -28,7 +28,7 @@ only archive pages starting with '/events'
   * Automatic archiving
 
 ### Similar System Information
-This system will be hosted on a server as a web app that will create and host archives on its own server.
+This system will be hosted on a server as a dockerized web app that will create and host archives on its own apache docker container within the same docker compose network.
 
 ### User Characteristics
 A user is expected to know how to interpret get request response error codes, as well as interpreter error messages.
@@ -49,8 +49,7 @@ The input for archiving will be an html form with inputs for the starting url to
 value for recursion, and an optional prefix to use. 
 
 **Outputs**
-All the html pages and resources will be saved in a folder that is uniquely named and
-identified based on the precise time at which the archive tool was run.
+All the html pages and resources will be saved in a folder that is uniquely named with a unique identifier based on an sql auto increment field.
 
 **Criticality**
 This requirement is absolutely essential
@@ -70,15 +69,14 @@ A user interface must exist for this requirement to be fulfilled
    
 ### 2. Start up a user friendly user interface
 **Description**
-The tool will start up an html page that is linked to the tool, to provide a more friendly
+The tool will start up a Flask application that is linked to the tool, to provide a friendly
 way to interact with it. It will use CSS to make it look more appealing.
 
 **Inputs**
-Starting up this User interface only requires running the main python file
+Starting up this User interface only requires running the "docker compose up --build" command
 
 **Outputs**
-The output of this user interface is that it calls the python archiving functions from within
-its javascript.
+The output of this user interface is that it calls the python archiving functions that are imported into the Flask app.
 
 **Criticality**
 This requirement is not completely essential, since the tool could still be usable through
@@ -96,14 +94,14 @@ Not Applicable
 
 ### 3. Version Control
 **Description**
-The tool will allow viewing, deleting, and spinning up of past archives, chosen from a list of archives that have already been performed. The archives will
-be contained within directories that are named according to when they were created.
+The tool will allow viewing and deleting of past archives, chosen from a list of archives that have already been performed. The archives will
+be contained within directories that are named with a unique identifier.
 
 **Inputs**
-Inputs will include buttons deleting and spinning up of an archive.
+Inputs will include buttons for deleting and viewing an archive.
 
 **Outputs**
-Outputs will be confirmation messages for deleting and spinning up.
+Outputs will be confirmation messages for creation of the archives.
 
 **Criticality**
 This requirement is not essential, but it would be nice
@@ -116,7 +114,7 @@ This requirement depends on the completion of the user interface requirement.
 
 # Interface Requirements
 ### User interfaces
-The user will interact with a GUI generated through html and css.\n
+The user will interact with a GUI generated through html, css, and Jinja.\n
 The user will also be able to view log files containing important diagnostic information
 
 ### Hardware interfaces
@@ -126,7 +124,7 @@ A desktop computer will be used to host the archived sites and to run the applic
 The user must be connected to the internet
 
 ### Software Interfaces
-A server is required to host the archives
+A Docker Apache server is required to host the archives
 
 # Non-Functional Requirements
 ### Hardware Contraints
@@ -166,11 +164,15 @@ moving it onto a server and developing the remote connection aspect of the tool.
 * User views list of archives
 * User deletes an archive
 * User connects to GUI
+* User views an archive
 
 # Appendices
 * CLI - Command line interface
 * GUI - Graphical User interface
 * URL - Uniform Resource Locator (Ex: "www.google.com")
+* Docker - A service for containerizing an application
+* Apache - A web server framework
+* Gunicorn - A native Python web server framework
 
 # References
 Not Applicable
